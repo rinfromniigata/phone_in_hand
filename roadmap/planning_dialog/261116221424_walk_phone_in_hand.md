@@ -26,9 +26,10 @@
   - 画面: S02, S02a, S02b, S02c, S03, S03a, S03b, S03c
 
 ## Phase 3: オーバーレイの縦切りと位置合わせ
-- [ ] W3-1 【エージェント】checkコマンドが通る（`pose_fusion`と`frame_processor`の単体テストを含む）
+- [x] W3-1 【エージェント】checkコマンドが通る（`pose_fusion`と`frame_processor`の単体テストを含む）
   - 推奨: Sonnet・low以上
   - 依存: T3-9
+  - 実施: Sonnet・medium（Rust導入後に再実行して全段階が通過。`pose::tests`・`frame::tests`を含む）
 - [ ] W3-2 【エージェント】Phase 3で実装した画面が、モックのファイルと構造で一致する。VR内の表示は、状態（追跡中・追跡が切れたとき・画面が消えたとき）とチップの文言の辞書キーを照合する
   - 推奨: Sonnet・high以上
   - 依存: W3-1
