@@ -256,6 +256,20 @@ body {
 .card .select, .card .input { background: var(--cds-field-02); }
 .select.is-focus, .input.is-focus, .select:focus, .input:focus { outline: var(--pih-focus-width) solid var(--cds-focus); outline-offset: calc(var(--pih-focus-width) * -1); }
 .select.is-disabled, .input.is-disabled { color: var(--cds-text-disabled); border-bottom-color: transparent; }
+.input.is-invalid { outline: var(--pih-focus-width) solid var(--cds-support-error); outline-offset: calc(var(--pih-focus-width) * -1); }
+.invalid-text { color: var(--cds-support-error); font-size: var(--cds-helper-text-01-font-size); line-height: var(--cds-helper-text-01-line-height); }
+.win { position: relative; }
+.scrim { position: absolute; inset: 0; background: var(--cds-overlay); display: flex; align-items: center; justify-content: center; }
+.modal { width: calc(var(--pih-desktop-window-width) * 0.5); max-height: calc(var(--pih-desktop-window-height) * 0.8); background: var(--cds-layer-01); display: flex; flex-direction: column; }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; padding: var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-03); }
+.modal-head h3 { margin: 0; font-size: var(--cds-heading-03-font-size); line-height: var(--cds-heading-03-line-height); font-weight: var(--pih-font-weight-regular); }
+.modal-close { width: var(--pih-header-height); height: var(--pih-header-height); display: flex; align-items: center; justify-content: center; margin: calc(var(--cds-spacing-05) * -1) calc(var(--cds-spacing-05) * -1) 0 0; color: var(--cds-text-primary); font-size: var(--cds-heading-03-font-size); cursor: pointer; }
+.modal-body { padding: 0 var(--cds-spacing-05) var(--cds-spacing-07); overflow: auto; display: flex; flex-direction: column; gap: var(--cds-spacing-05); }
+.modal-body p { margin: 0; }
+.lic-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.lic-list li { padding: var(--cds-spacing-04) 0; border-bottom: var(--pih-border-width) solid var(--cds-border-subtle-01); display: flex; flex-direction: column; gap: var(--cds-spacing-01); }
+.lic-name { font-weight: var(--pih-font-weight-semibold); }
+.lic-meta { color: var(--cds-text-secondary); font-size: var(--cds-label-01-font-size); line-height: var(--cds-label-01-line-height); overflow-wrap: anywhere; }
 .input::placeholder { color: var(--cds-text-placeholder); }
 .mono { font-family: var(--pih-font-family-mono); }
 .switch { display: inline-flex; align-items: center; gap: var(--cds-spacing-03); cursor: pointer; font-size: var(--cds-body-01-font-size); }
@@ -436,20 +450,6 @@ body {
     </div>
 
     <div class="state">
-      <span class="state-label"><b>S04d</b><span data-i18n="mock.state.s04d"></span></span>
-      <div class="vr-scene">
-        <div class="floor"></div>
-        <svg style="position:absolute;left:38%;top:16%" width="220" height="320" viewBox="0 0 220 320">
-          <circle cx="110" cy="60" r="42" fill="var(--cds-border-strong-01)"/>
-          <rect x="60" y="110" width="100" height="150" rx="40" fill="var(--cds-border-strong-01)"/>
-          <rect x="150" y="150" width="26" height="50" rx="5" fill="var(--cds-background)" stroke="var(--cds-text-secondary)" stroke-width="2"/>
-          <rect x="154" y="156" width="18" height="38" rx="2" fill="var(--cds-layer-selected-01)"/>
-        </svg>
-        <span class="vr-caption" data-i18n="mock.vr_caption_d"></span>
-      </div>
-    </div>
-
-    <div class="state">
       <span class="state-label"><b>S04e</b><span data-i18n="mock.state.s04e"></span></span>
       <div class="vr-scene">
         <div class="floor"></div>
@@ -475,15 +475,13 @@ const dict = {
     "mock.theme_dark": "ダーク",
     "mock.theme_light": "ライト",
     "mock.screen.s04": "VR内の表示",
-    "mock.screen.s04_desc": "SteamVRオーバーレイとして、自分にだけ見えるスマホの画面。既定ではコントローラーに固定したスマホの位置に表示する。S04dは他の人からの見え方。",
+    "mock.screen.s04_desc": "SteamVRオーバーレイとして、自分にだけ見えるスマホの画面。既定ではコントローラーに固定したスマホの位置に表示する。",
     "mock.state.s04a": "追跡中（タップ位置の表示あり）",
     "mock.state.s04b": "センサー途絶（ハンドトラッキング時）",
     "mock.state.s04c": "追跡が切れたとき",
-    "mock.state.s04d": "他の人からの見え方",
     "mock.vr_caption_a": "スマホの位置と向きに重ねて表示（既定はコントローラーに固定、選べばハンドトラッキング）。白い丸は「タップを表示」による指の位置。",
     "mock.vr_caption_b": "ハンドトラッキングでセンサーが途絶えたら、パネルの向きを手の向きで代用する。",
     "mock.vr_caption_c": "最後の位置に止めて薄く表示する。追跡が戻れば元に戻る。",
-    "mock.vr_caption_d": "他の人には、アバターの手にスマホの3Dモデルが見えるだけ。画面の中身は見えない。",
     "vr.chip.tracking": "追跡中",
     "vr.chip.sensor_lost": "手の向きで代用中",
     "vr.chip.hand_lost": "追跡が切れました"
@@ -497,15 +495,13 @@ const dict = {
     "mock.theme_dark": "Dark",
     "mock.theme_light": "Light",
     "mock.screen.s04": "In-VR view",
-    "mock.screen.s04_desc": "Your phone screen as a SteamVR overlay, visible only to you. By default it is shown where the controller-mounted phone is. S04d shows what others see.",
+    "mock.screen.s04_desc": "Your phone screen as a SteamVR overlay, visible only to you. By default it is shown where the controller-mounted phone is.",
     "mock.state.s04a": "Tracking (with touch indicator)",
     "mock.state.s04b": "Sensor lost (hand tracking)",
     "mock.state.s04c": "Tracking lost",
-    "mock.state.s04d": "What others see",
     "mock.vr_caption_a": "Shown over your phone's position and orientation (attached to a controller by default, hand tracking if chosen). The white dot is your finger from \"Show taps\".",
     "mock.vr_caption_b": "With hand tracking, if the sensor stops, the panel follows your hand's orientation instead.",
     "mock.vr_caption_c": "Freezes at the last position and dims. Returns to normal when tracking is back.",
-    "mock.vr_caption_d": "Others only see a phone model in your avatar's hand. They can't see the screen.",
     "vr.chip.tracking": "Tracking",
     "vr.chip.sensor_lost": "Using hand orientation",
     "vr.chip.hand_lost": "Tracking lost"
@@ -519,15 +515,13 @@ const dict = {
     "mock.theme_dark": "深色",
     "mock.theme_light": "浅色",
     "mock.screen.s04": "VR中的显示",
-    "mock.screen.s04_desc": "作为SteamVR叠加层显示手机画面，仅自己可见。默认显示在固定于控制器的手机位置。S04d为其他人看到的样子。",
+    "mock.screen.s04_desc": "作为SteamVR叠加层显示手机画面，仅自己可见。默认显示在固定于控制器的手机位置。",
     "mock.state.s04a": "追踪中（显示触摸位置）",
     "mock.state.s04b": "传感器中断（手部追踪时）",
     "mock.state.s04c": "追踪中断时",
-    "mock.state.s04d": "其他人看到的样子",
     "mock.vr_caption_a": "按照手机的位置和朝向显示（默认固定在控制器上，也可选择手部追踪）。白色圆点是“显示点按操作”显示的手指位置。",
     "mock.vr_caption_b": "使用手部追踪时，如果传感器中断，面板改用手的朝向。",
     "mock.vr_caption_c": "停在最后的位置并变暗显示。追踪恢复后还原。",
-    "mock.vr_caption_d": "其他人只能看到虚拟形象手中的手机模型，看不到屏幕内容。",
     "vr.chip.tracking": "追踪中",
     "vr.chip.sensor_lost": "以手的朝向代替",
     "vr.chip.hand_lost": "追踪已中断"

@@ -256,6 +256,20 @@ body {
 .card .select, .card .input { background: var(--cds-field-02); }
 .select.is-focus, .input.is-focus, .select:focus, .input:focus { outline: var(--pih-focus-width) solid var(--cds-focus); outline-offset: calc(var(--pih-focus-width) * -1); }
 .select.is-disabled, .input.is-disabled { color: var(--cds-text-disabled); border-bottom-color: transparent; }
+.input.is-invalid { outline: var(--pih-focus-width) solid var(--cds-support-error); outline-offset: calc(var(--pih-focus-width) * -1); }
+.invalid-text { color: var(--cds-support-error); font-size: var(--cds-helper-text-01-font-size); line-height: var(--cds-helper-text-01-line-height); }
+.win { position: relative; }
+.scrim { position: absolute; inset: 0; background: var(--cds-overlay); display: flex; align-items: center; justify-content: center; }
+.modal { width: calc(var(--pih-desktop-window-width) * 0.5); max-height: calc(var(--pih-desktop-window-height) * 0.8); background: var(--cds-layer-01); display: flex; flex-direction: column; }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; padding: var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-03); }
+.modal-head h3 { margin: 0; font-size: var(--cds-heading-03-font-size); line-height: var(--cds-heading-03-line-height); font-weight: var(--pih-font-weight-regular); }
+.modal-close { width: var(--pih-header-height); height: var(--pih-header-height); display: flex; align-items: center; justify-content: center; margin: calc(var(--cds-spacing-05) * -1) calc(var(--cds-spacing-05) * -1) 0 0; color: var(--cds-text-primary); font-size: var(--cds-heading-03-font-size); cursor: pointer; }
+.modal-body { padding: 0 var(--cds-spacing-05) var(--cds-spacing-07); overflow: auto; display: flex; flex-direction: column; gap: var(--cds-spacing-05); }
+.modal-body p { margin: 0; }
+.lic-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.lic-list li { padding: var(--cds-spacing-04) 0; border-bottom: var(--pih-border-width) solid var(--cds-border-subtle-01); display: flex; flex-direction: column; gap: var(--cds-spacing-01); }
+.lic-name { font-weight: var(--pih-font-weight-semibold); }
+.lic-meta { color: var(--cds-text-secondary); font-size: var(--cds-label-01-font-size); line-height: var(--cds-label-01-line-height); overflow-wrap: anywhere; }
 .input::placeholder { color: var(--cds-text-placeholder); }
 .mono { font-family: var(--pih-font-family-mono); }
 .switch { display: inline-flex; align-items: center; gap: var(--cds-spacing-03); cursor: pointer; font-size: var(--cds-body-01-font-size); }
@@ -524,7 +538,6 @@ body {
               <div class="status-row"><span class="spinner"></span><span><span class="name" data-i18n="wizard.vrchat.check_avatar"></span><span class="detail" data-i18n="wizard.vrchat.check_avatar_detail"></span></span><span class="state-text" data-i18n="state.waiting"></span></div>
             </div>
           </div>
-          <div class="row loose"><a class="link" href="#" data-i18n="wizard.vrchat.guide_link"></a></div>
           <div class="row end"><button class="btn" data-i18n="common.back"></button><button class="btn btn-ghost" data-i18n="wizard.vrchat.skip"></button><button class="btn btn-primary" disabled data-i18n="common.next"></button></div>
         </div></div>
       </div>
@@ -663,6 +676,131 @@ body {
       </div>
     </div>
 
+    <div class="state">
+      <span class="state-label"><b>S01i</b><span data-i18n="mock.state.s01i"></span></span>
+      <div class="win">
+        <div class="win-titlebar"><span class="glyph"></span><span data-i18n="app.name"></span><span class="spacer"></span><span class="ctl">–</span><span class="ctl">□</span><span class="ctl">×</span></div>
+        <div class="win-body"><div class="content">
+          <div class="steps">
+            <span class="step" data-state="done"><span class="n">1</span><span data-i18n="wizard.step.video"></span></span>
+            <span class="step" data-state="done"><span class="n">2</span><span data-i18n="wizard.step.phone"></span></span>
+            <span class="step" data-state="done"><span class="n">3</span><span data-i18n="wizard.step.vrchat"></span></span>
+            <span class="step" data-state="current"><span class="n">4</span><span data-i18n="wizard.step.calibrate"></span></span>
+          </div>
+          <h2 data-i18n="wizard.calibrate.title"></h2>
+          <p data-i18n="wizard.calibrate.desc"></p>
+          <div class="field"><span data-i18n="wizard.calibrate.source_label"></span>
+            <div class="seg"><button aria-pressed="true" data-i18n="pose.source.controller"></button><button aria-pressed="false" data-i18n="pose.source.hand"></button></div>
+          </div>
+          <div class="field"><span data-i18n="wizard.calibrate.side_label"></span>
+            <div class="seg" style="align-self:flex-start"><button aria-pressed="false" data-i18n="side.left"></button><button aria-pressed="true" data-i18n="side.right"></button></div>
+          </div>
+          <div class="banner err"><span class="dot err"></span><span data-i18n="wizard.calibrate.failed"></span></div>
+          <div class="row end"><button class="btn" data-i18n="common.back"></button><button class="btn btn-primary" data-i18n="wizard.calibrate.start"></button></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="state">
+      <span class="state-label"><b>S01j</b><span data-i18n="mock.state.s01j"></span></span>
+      <div class="win">
+        <div class="win-titlebar"><span class="glyph"></span><span data-i18n="app.name"></span><span class="spacer"></span><span class="ctl">–</span><span class="ctl">□</span><span class="ctl">×</span></div>
+        <div class="win-body"><div class="content">
+          <div class="steps">
+            <span class="step" data-state="current"><span class="n">1</span><span data-i18n="wizard.step.video"></span></span>
+            <span class="step"><span class="n">2</span><span data-i18n="wizard.step.phone"></span></span>
+            <span class="step"><span class="n">3</span><span data-i18n="wizard.step.vrchat"></span></span>
+            <span class="step"><span class="n">4</span><span data-i18n="wizard.step.calibrate"></span></span>
+          </div>
+          <h2 data-i18n="wizard.video.title"></h2>
+          <p data-i18n="wizard.window.desc"></p>
+          <div class="field"><span data-i18n="video.source_label"></span>
+            <div class="seg"><button aria-pressed="false" data-i18n="video.source.hdmi"></button><button aria-pressed="false" data-i18n="video.source.mirror"></button><button aria-pressed="true" data-i18n="video.source.window"></button></div>
+          </div>
+          <div class="two-col">
+            <div style="display:flex;flex-direction:column;gap:var(--cds-spacing-05)">
+              <label class="field"><span data-i18n="wizard.window.list_label"></span>
+                <select class="select"><option data-i18n="wizard.window.list_empty"></option></select></label>
+              <span class="switch" role="switch" aria-checked="true"><i></i><span data-i18n="wizard.video.crop_auto"></span></span>
+              <div class="banner info"><span class="dot info"></span><span data-i18n="wizard.window.hint"></span></div>
+            </div>
+            <div class="field"><span data-i18n="wizard.video.preview_label"></span>
+              <div class="preview empty" data-i18n="home.preview_empty"></div>
+              <span class="muted" data-i18n="wizard.video.crop_hint"></span>
+            </div>
+          </div>
+          <div class="row end"><button class="btn btn-primary" disabled data-i18n="common.next"></button></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="state">
+      <span class="state-label"><b>S01k</b><span data-i18n="mock.state.s01k"></span></span>
+      <div class="win">
+        <div class="win-titlebar"><span class="glyph"></span><span data-i18n="app.name"></span><span class="spacer"></span><span class="ctl">–</span><span class="ctl">□</span><span class="ctl">×</span></div>
+        <div class="win-body"><div class="content">
+          <div class="steps">
+            <span class="step" data-state="current"><span class="n">1</span><span data-i18n="wizard.step.video"></span></span>
+            <span class="step"><span class="n">2</span><span data-i18n="wizard.step.phone"></span></span>
+            <span class="step"><span class="n">3</span><span data-i18n="wizard.step.vrchat"></span></span>
+            <span class="step"><span class="n">4</span><span data-i18n="wizard.step.calibrate"></span></span>
+          </div>
+          <h2 data-i18n="wizard.video.title"></h2>
+          <p data-i18n="wizard.window.desc"></p>
+          <div class="field"><span data-i18n="video.source_label"></span>
+            <div class="seg"><button aria-pressed="false" data-i18n="video.source.hdmi"></button><button aria-pressed="false" data-i18n="video.source.mirror"></button><button aria-pressed="true" data-i18n="video.source.window"></button></div>
+          </div>
+          <div class="two-col">
+            <div style="display:flex;flex-direction:column;gap:var(--cds-spacing-05)">
+              <label class="field"><span data-i18n="wizard.window.list_label"></span>
+                <select class="select"><option data-i18n="wizard.window.list_choose"></option></select></label>
+              <span class="switch" role="switch" aria-checked="true"><i></i><span data-i18n="wizard.video.crop_auto"></span></span>
+              <div class="banner info"><span class="dot info"></span><span data-i18n="wizard.window.hint"></span></div>
+            </div>
+            <div class="field"><span data-i18n="wizard.video.preview_label"></span>
+              <div class="preview empty" data-i18n="home.preview_empty"></div>
+              <span class="muted" data-i18n="wizard.video.crop_hint"></span>
+            </div>
+          </div>
+          <div class="row end"><button class="btn btn-primary" disabled data-i18n="common.next"></button></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="state">
+      <span class="state-label"><b>S01l</b><span data-i18n="mock.state.s01l"></span></span>
+      <div class="win">
+        <div class="win-titlebar"><span class="glyph"></span><span data-i18n="app.name"></span><span class="spacer"></span><span class="ctl">–</span><span class="ctl">□</span><span class="ctl">×</span></div>
+        <div class="win-body"><div class="content">
+          <div class="steps">
+            <span class="step" data-state="current"><span class="n">1</span><span data-i18n="wizard.step.video"></span></span>
+            <span class="step"><span class="n">2</span><span data-i18n="wizard.step.phone"></span></span>
+            <span class="step"><span class="n">3</span><span data-i18n="wizard.step.vrchat"></span></span>
+            <span class="step"><span class="n">4</span><span data-i18n="wizard.step.calibrate"></span></span>
+          </div>
+          <h2 data-i18n="wizard.video.title"></h2>
+          <p data-i18n="wizard.window.desc"></p>
+          <div class="field"><span data-i18n="video.source_label"></span>
+            <div class="seg"><button aria-pressed="false" data-i18n="video.source.hdmi"></button><button aria-pressed="false" data-i18n="video.source.mirror"></button><button aria-pressed="true" data-i18n="video.source.window"></button></div>
+          </div>
+          <div class="two-col">
+            <div style="display:flex;flex-direction:column;gap:var(--cds-spacing-05)">
+              <label class="field"><span data-i18n="wizard.window.list_label"></span>
+                <select class="select"><option data-i18n="wizard.window.list_empty"></option></select></label>
+              <span class="switch" role="switch" aria-checked="true"><i></i><span data-i18n="wizard.video.crop_auto"></span></span>
+              <div class="banner info"><span class="dot info"></span><span data-i18n="wizard.window.hint"></span></div>
+              <div class="banner err"><span class="dot err"></span><span data-i18n="home.detail.video_error"></span></div>
+            </div>
+            <div class="field"><span data-i18n="wizard.video.preview_label"></span>
+              <div class="preview empty" data-i18n="home.preview_empty"></div>
+              <span class="muted" data-i18n="wizard.video.crop_hint"></span>
+            </div>
+          </div>
+          <div class="row end"><button class="btn btn-primary" disabled data-i18n="common.next"></button></div>
+        </div></div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -671,6 +809,15 @@ body {
 <script>
 const dict = {
   "ja": {
+    "mock.state.s01l": "ウィンドウ：一覧を取得できない",
+    "mock.state.s01k": "ウィンドウ：まだ選んでいない",
+    "mock.state.s01j": "ウィンドウ：取り込めるウィンドウがない",
+    "mock.state.s01i": "位置合わせ：SteamVRにつながっていない",
+    "home.preview_empty": "映像がありません",
+    "home.detail.video_error": "映像を取り込めません",
+    "wizard.window.list_choose": "ウィンドウを選んでください",
+    "wizard.window.list_empty": "取り込めるウィンドウがありません",
+    "wizard.calibrate.failed": "SteamVRにつながっていないため、位置合わせを始められません。SteamVRを起動してから、もう一度始めてください。",
     "unlock.power_warn": "画面を消さない設定は電力を多く使います。給電しながら使ってください。",
     "unlock.ios_autolock": "使う前に、「設定」→「画面表示と明るさ」→「自動ロック」を「なし」にしておくと、途中でロックされません。終わったら元に戻してください。",
     "unlock.ios_watch": "「Apple Watchでロック解除」は、マスクやサングラス、ゴーグルで顔が覆われたときの機能です。ヘッドセットで動くかは環境によって異なります。",
@@ -714,7 +861,7 @@ const dict = {
     "mock.theme_dark": "ダーク",
     "mock.theme_light": "ライト",
     "mock.screen.s01": "初回セットアップ",
-    "mock.screen.s01_desc": "PCアプリを初めて起動したときのウィザード。映像→スマホ→VRChat→位置合わせの順に進む。映像の取り込み方法はS01a（HDMI）、S01f（ミラーリング）、S01g（ウィンドウ）から選ぶ。",
+    "mock.screen.s01_desc": "PCアプリを初めて起動したときのウィザード。映像→スマホ→VRChat→位置合わせの順に進む。映像の取り込み方法はS01a（HDMI）、S01f（ミラーリング）、S01g（ウィンドウ）から選ぶ。S01i〜S01lは位置合わせとウィンドウの取り込みのエラーと空の状態。",
     "mock.state.s01a": "映像入力の選択",
     "mock.state.s01b": "エラー：キャプチャデバイスが見つからない",
     "mock.state.s01c": "スマホとの接続（読み込み中）",
@@ -751,21 +898,29 @@ const dict = {
     "wizard.phone.adb_skip": "あとで設定する",
     "wizard.phone.ios_note": "iPhoneの場合は、この手順を使わずに下のボタンで進めます。",
     "wizard.vrchat.title": "VRChatとつなぐ",
-    "wizard.vrchat.desc": "VRChatのアクションメニューでOSCを有効にし、スマホのモデルを組み込んだアバターに着替えてください。",
+    "wizard.vrchat.desc": "VRChatのアクションメニューでOSCを有効にし、表示用のパラメータ（PhoneInHand/Visible など）を持つアバターに着替えてください。",
     "wizard.vrchat.check_osc": "OSCの受信",
     "wizard.vrchat.check_avatar": "アバターのパラメータ",
     "wizard.vrchat.check_avatar_detail": "PhoneInHand/Visible が見つかるのを待っています",
-    "wizard.vrchat.guide_link": "アバターへの組み込み方",
     "wizard.vrchat.skip": "あとで設定する",
     "wizard.calibrate.title": "位置を合わせる",
     "wizard.calibrate.desc": "スマホをホルダーでコントローラーに付けて、ヘッドセットをかぶってください。VRの中で、画面の見本がスマホに重なるように合わせ、トリガーで決定します。",
     "wizard.calibrate.in_progress": "VRの中で位置合わせをしています",
-    "wizard.calibrate.vr_hint": "ヘッドセットをかぶって続けてください。終わるとこの画面は自動で進みます。",
+    "wizard.calibrate.vr_hint": "ヘッドセットをかぶり、もう一方のコントローラーのグリップで見本をつかんで動かしてください。終わるとこの画面は自動で進みます。",
     "wizard.calibrate.start": "位置合わせを始める",
     "state.connected": "接続中",
     "state.waiting": "待機中"
   },
   "en": {
+    "mock.state.s01l": "Window: list unavailable",
+    "mock.state.s01k": "Window: not chosen yet",
+    "mock.state.s01j": "Window: nothing to capture",
+    "mock.state.s01i": "Calibration: SteamVR not connected",
+    "home.preview_empty": "No video",
+    "home.detail.video_error": "Can't capture video",
+    "wizard.window.list_choose": "Choose a window",
+    "wizard.window.list_empty": "No windows can be captured",
+    "wizard.calibrate.failed": "Can't start calibration because SteamVR isn't connected. Start SteamVR, then try again.",
     "unlock.power_warn": "Keeping the screen on uses more power. Keep your phone charging while you use it.",
     "unlock.ios_autolock": "Before you start, set Settings > Display & Brightness > Auto-Lock to \"Never\" so your phone doesn't lock midway. Change it back afterward.",
     "unlock.ios_watch": "\"Unlock with Apple Watch\" is designed for faces covered by a mask, sunglasses, or goggles. Whether it works with a headset depends on your setup.",
@@ -846,21 +1001,29 @@ const dict = {
     "wizard.phone.adb_skip": "Set up later",
     "wizard.phone.ios_note": "With an iPhone, skip this step and continue with the button below.",
     "wizard.vrchat.title": "Connect VRChat",
-    "wizard.vrchat.desc": "Enable OSC in VRChat's Action Menu and switch to an avatar that includes the phone model.",
+    "wizard.vrchat.desc": "Enable OSC in VRChat's Action Menu and switch to an avatar that has the display parameters (such as PhoneInHand/Visible).",
     "wizard.vrchat.check_osc": "OSC input",
     "wizard.vrchat.check_avatar": "Avatar parameters",
     "wizard.vrchat.check_avatar_detail": "Waiting to find PhoneInHand/Visible",
-    "wizard.vrchat.guide_link": "How to add it to your avatar",
     "wizard.vrchat.skip": "Set up later",
     "wizard.calibrate.title": "Calibrate position",
     "wizard.calibrate.desc": "Attach your phone to a controller with a holder and put on your headset. In VR, line up the screen guide with your phone and press the trigger to confirm.",
     "wizard.calibrate.in_progress": "Calibrating in VR",
-    "wizard.calibrate.vr_hint": "Put on your headset to continue. This screen moves on automatically when done.",
+    "wizard.calibrate.vr_hint": "Put on your headset, then grab the guide with the grip of your other controller and move it into place. This screen moves on automatically when done.",
     "wizard.calibrate.start": "Start calibration",
     "state.connected": "Connected",
     "state.waiting": "Waiting"
   },
   "zh-Hans": {
+    "mock.state.s01l": "窗口：无法获取列表",
+    "mock.state.s01k": "窗口：尚未选择",
+    "mock.state.s01j": "窗口：没有可采集的窗口",
+    "mock.state.s01i": "位置校准：未连接SteamVR",
+    "home.preview_empty": "没有视频",
+    "home.detail.video_error": "无法获取视频",
+    "wizard.window.list_choose": "请选择窗口",
+    "wizard.window.list_empty": "没有可采集的窗口",
+    "wizard.calibrate.failed": "未连接SteamVR，无法开始校准。请先启动SteamVR，然后重新开始。",
     "unlock.power_warn": "保持屏幕常亮会增加耗电。请边充电边使用。",
     "unlock.ios_autolock": "使用前，将“设置”→“显示与亮度”→“自动锁定”设为“永不”，可避免中途锁定。使用后请改回原设置。",
     "unlock.ios_watch": "“用Apple Watch解锁”是为戴口罩、墨镜或护目镜时设计的功能。戴头显时能否使用因使用环境而异。",
@@ -941,16 +1104,15 @@ const dict = {
     "wizard.phone.adb_skip": "稍后设置",
     "wizard.phone.ios_note": "使用iPhone时请跳过此步骤，点击下方按钮继续。",
     "wizard.vrchat.title": "连接VRChat",
-    "wizard.vrchat.desc": "请在VRChat的动作菜单中启用OSC，并换上装有手机模型的虚拟形象。",
+    "wizard.vrchat.desc": "请在VRChat的动作菜单中启用OSC，并换上带有显示用参数（如 PhoneInHand/Visible）的虚拟形象。",
     "wizard.vrchat.check_osc": "OSC接收",
     "wizard.vrchat.check_avatar": "虚拟形象参数",
     "wizard.vrchat.check_avatar_detail": "正在等待找到 PhoneInHand/Visible",
-    "wizard.vrchat.guide_link": "如何添加到虚拟形象",
     "wizard.vrchat.skip": "稍后设置",
     "wizard.calibrate.title": "校准位置",
     "wizard.calibrate.desc": "请用支架把手机固定在控制器上，然后戴上头显。在VR中让画面示意与手机重合，按扳机键确认。",
     "wizard.calibrate.in_progress": "正在VR中校准位置",
-    "wizard.calibrate.vr_hint": "请戴上头显继续。完成后此界面会自动进入下一步。",
+    "wizard.calibrate.vr_hint": "请戴上头显，用另一只控制器的握持键抓住示意画面并移动到位。完成后此界面会自动进入下一步。",
     "wizard.calibrate.start": "开始校准",
     "state.connected": "已连接",
     "state.waiting": "等待中"

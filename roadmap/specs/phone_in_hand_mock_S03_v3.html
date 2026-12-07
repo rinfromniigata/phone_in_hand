@@ -256,6 +256,20 @@ body {
 .card .select, .card .input { background: var(--cds-field-02); }
 .select.is-focus, .input.is-focus, .select:focus, .input:focus { outline: var(--pih-focus-width) solid var(--cds-focus); outline-offset: calc(var(--pih-focus-width) * -1); }
 .select.is-disabled, .input.is-disabled { color: var(--cds-text-disabled); border-bottom-color: transparent; }
+.input.is-invalid { outline: var(--pih-focus-width) solid var(--cds-support-error); outline-offset: calc(var(--pih-focus-width) * -1); }
+.invalid-text { color: var(--cds-support-error); font-size: var(--cds-helper-text-01-font-size); line-height: var(--cds-helper-text-01-line-height); }
+.win { position: relative; }
+.scrim { position: absolute; inset: 0; background: var(--cds-overlay); display: flex; align-items: center; justify-content: center; }
+.modal { width: calc(var(--pih-desktop-window-width) * 0.5); max-height: calc(var(--pih-desktop-window-height) * 0.8); background: var(--cds-layer-01); display: flex; flex-direction: column; }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; padding: var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-03); }
+.modal-head h3 { margin: 0; font-size: var(--cds-heading-03-font-size); line-height: var(--cds-heading-03-line-height); font-weight: var(--pih-font-weight-regular); }
+.modal-close { width: var(--pih-header-height); height: var(--pih-header-height); display: flex; align-items: center; justify-content: center; margin: calc(var(--cds-spacing-05) * -1) calc(var(--cds-spacing-05) * -1) 0 0; color: var(--cds-text-primary); font-size: var(--cds-heading-03-font-size); cursor: pointer; }
+.modal-body { padding: 0 var(--cds-spacing-05) var(--cds-spacing-07); overflow: auto; display: flex; flex-direction: column; gap: var(--cds-spacing-05); }
+.modal-body p { margin: 0; }
+.lic-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.lic-list li { padding: var(--cds-spacing-04) 0; border-bottom: var(--pih-border-width) solid var(--cds-border-subtle-01); display: flex; flex-direction: column; gap: var(--cds-spacing-01); }
+.lic-name { font-weight: var(--pih-font-weight-semibold); }
+.lic-meta { color: var(--cds-text-secondary); font-size: var(--cds-label-01-font-size); line-height: var(--cds-label-01-line-height); overflow-wrap: anywhere; }
 .input::placeholder { color: var(--cds-text-placeholder); }
 .mono { font-family: var(--pih-font-family-mono); }
 .switch { display: inline-flex; align-items: center; gap: var(--cds-spacing-03); cursor: pointer; font-size: var(--cds-body-01-font-size); }
@@ -416,12 +430,8 @@ body {
               <label class="field"><span data-i18n="settings.display.size"></span><input type="range" class="range" value="50"><span class="muted" data-i18n="settings.display.size_value" data-vars='{"inch":"6.7"}'></span></label>
               <label class="field"><span data-i18n="settings.display.brightness"></span><input type="range" class="range" value="80"></label>
               <label class="field"><span data-i18n="video.source_label"></span><select class="select"><option data-i18n="video.source.hdmi"></option></select></label>
-              <label class="field"><span data-i18n="settings.display.crop"></span><select class="select"><option data-i18n="settings.display.crop_auto"></option></select></label>
-              <label class="field"><span data-i18n="wizard.calibrate.source_label"></span><select class="select"><option data-i18n="pose.source.controller"></option></select></label>
-              <label class="field"><span data-i18n="wizard.calibrate.side_label"></span><select class="select"><option data-i18n="side.right"></option></select></label>
+              <label class="field"><span data-i18n="settings.display.crop"></span><select class="select"><option data-i18n="settings.display.crop_manual"></option></select></label>
             </div>
-            <span class="switch" role="switch" aria-checked="true"><i></i><span data-i18n="settings.input.show_touches"></span></span>
-            <span class="switch" role="switch" aria-checked="true"><i></i><span data-i18n="settings.input.keep_awake"></span></span>
             <div class="row end"><button class="btn btn-primary" data-i18n="common.save"></button></div>
           </div>
         </div>
@@ -444,7 +454,6 @@ body {
               <label class="field"><span data-i18n="settings.vrchat.param_hand"></span><input class="input mono" value="PhoneInHand/IsLeft"></label>
             </div>
             <div class="banner info"><span class="dot info"></span><span data-i18n="settings.vrchat.bits_note"></span></div>
-            <div class="row loose"><button class="btn" data-i18n="settings.vrchat.open_package"></button><a class="link" href="#" data-i18n="wizard.vrchat.guide_link"></a></div>
             <div class="row end"><button class="btn btn-primary" data-i18n="common.save"></button></div>
           </div>
         </div>
@@ -467,6 +476,7 @@ body {
             <span class="switch" role="switch" aria-checked="true"><i></i><span data-i18n="settings.general.start_with_steamvr"></span></span>
             <span class="switch" role="switch" aria-checked="false"><i></i><span data-i18n="settings.general.start_minimized"></span></span>
             <a class="link" href="#" data-i18n="settings.general.unlock_help"></a>
+            <a class="link" href="#" data-i18n="settings.general.licenses"></a>
             <div class="card">
               <h3 data-i18n="mock.components_title"></h3>
               <div class="row">
@@ -493,6 +503,122 @@ body {
       </div>
     </div>
 
+    <div class="state">
+      <span class="state-label"><b>S03d</b><span data-i18n="mock.state.s03d"></span></span>
+      <div class="win">
+        <div class="win-titlebar"><span class="glyph"></span><span data-i18n="app.name"></span><span class="spacer"></span><span class="ctl">–</span><span class="ctl">□</span><span class="ctl">×</span></div>
+        <div class="win-body">
+          <nav class="sidebar"><a class="nav-item" href="#" data-i18n-label="nav.home"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 2 9h2v8.5h4.5v-5h3v5H16V9h2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a class="nav-item" href="#" aria-current="page" data-i18n-label="nav.settings"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2.85 2.84" transform="rotate(-10 10 10)"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav>
+          <div class="content">
+            <h2 data-i18n="nav.settings"></h2>
+            <div class="tabs"><span class="tab" data-i18n="settings.tab.display"></span><span class="tab" aria-selected="true" data-i18n="settings.tab.position"></span><span class="tab" data-i18n="settings.tab.input"></span><span class="tab" data-i18n="settings.tab.vrchat"></span><span class="tab" data-i18n="settings.tab.general"></span></div>
+            <div class="form-grid">
+              <label class="field"><span data-i18n="wizard.calibrate.source_label"></span><select class="select"><option data-i18n="pose.source.controller"></option></select></label>
+              <label class="field"><span data-i18n="wizard.calibrate.side_label"></span><select class="select"><option data-i18n="side.right"></option></select></label>
+            </div>
+            <div class="row end"><button class="btn btn-primary" data-i18n="common.save"></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="state">
+      <span class="state-label"><b>S03e</b><span data-i18n="mock.state.s03e"></span></span>
+      <div class="win">
+        <div class="win-titlebar"><span class="glyph"></span><span data-i18n="app.name"></span><span class="spacer"></span><span class="ctl">–</span><span class="ctl">□</span><span class="ctl">×</span></div>
+        <div class="win-body">
+          <nav class="sidebar"><a class="nav-item" href="#" data-i18n-label="nav.home"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 2 9h2v8.5h4.5v-5h3v5H16V9h2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a class="nav-item" href="#" aria-current="page" data-i18n-label="nav.settings"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2.85 2.84" transform="rotate(-10 10 10)"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav>
+          <div class="content">
+            <h2 data-i18n="nav.settings"></h2>
+            <div class="tabs"><span class="tab" data-i18n="settings.tab.display"></span><span class="tab" data-i18n="settings.tab.position"></span><span class="tab" aria-selected="true" data-i18n="settings.tab.input"></span><span class="tab" data-i18n="settings.tab.vrchat"></span><span class="tab" data-i18n="settings.tab.general"></span></div>
+            <span class="switch" role="switch" aria-checked="true"><i></i><span data-i18n="settings.input.show_touches"></span></span>
+            <span class="switch" role="switch" aria-checked="true"><i></i><span data-i18n="settings.input.keep_awake"></span></span>
+            <div class="row end"><button class="btn btn-primary" data-i18n="common.save"></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="state">
+      <span class="state-label"><b>S03f</b><span data-i18n="mock.state.s03f"></span></span>
+      <div class="win">
+        <div class="win-titlebar"><span class="glyph"></span><span data-i18n="app.name"></span><span class="spacer"></span><span class="ctl">–</span><span class="ctl">□</span><span class="ctl">×</span></div>
+        <div class="win-body">
+          <nav class="sidebar"><a class="nav-item" href="#" data-i18n-label="nav.home"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 2 9h2v8.5h4.5v-5h3v5H16V9h2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a class="nav-item" href="#" aria-current="page" data-i18n-label="nav.settings"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2.85 2.84" transform="rotate(-10 10 10)"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav>
+          <div class="content">
+            <h2 data-i18n="nav.settings"></h2>
+            <div class="tabs"><span class="tab" data-i18n="settings.tab.display"></span><span class="tab" data-i18n="settings.tab.position"></span><span class="tab" data-i18n="settings.tab.input"></span><span class="tab" aria-selected="true" data-i18n="settings.tab.vrchat"></span><span class="tab" data-i18n="settings.tab.general"></span></div>
+            <div class="form-grid">
+              <label class="field"><span data-i18n="settings.vrchat.send_port"></span><input class="input mono is-invalid" value="0"><span class="invalid-text" data-i18n="settings.vrchat.port_invalid"></span></label>
+              <label class="field"><span data-i18n="settings.vrchat.receive_port"></span><input class="input mono" value="9001"></label>
+              <label class="field"><span data-i18n="settings.vrchat.param_visible"></span><input class="input mono is-invalid" value=""><span class="invalid-text" data-i18n="settings.vrchat.param_invalid"></span></label>
+              <label class="field"><span data-i18n="settings.vrchat.param_hand"></span><input class="input mono" value="PhoneInHand/IsLeft"></label>
+            </div>
+            <div class="banner info"><span class="dot info"></span><span data-i18n="settings.vrchat.bits_note"></span></div>
+            <div class="row end"><button class="btn btn-primary" data-i18n="common.save"></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="state">
+      <span class="state-label"><b>S03g</b><span data-i18n="mock.state.s03g"></span></span>
+      <div class="win">
+        <div class="win-titlebar"><span class="glyph"></span><span data-i18n="app.name"></span><span class="spacer"></span><span class="ctl">–</span><span class="ctl">□</span><span class="ctl">×</span></div>
+        <div class="win-body">
+          <nav class="sidebar"><a class="nav-item" href="#" data-i18n-label="nav.home"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 2 9h2v8.5h4.5v-5h3v5H16V9h2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a class="nav-item" href="#" aria-current="page" data-i18n-label="nav.settings"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2.85 2.84" transform="rotate(-10 10 10)"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav>
+          <div class="content">
+            <h2 data-i18n="nav.settings"></h2>
+            <div class="tabs"><span class="tab" aria-selected="true" data-i18n="settings.tab.display"></span><span class="tab" data-i18n="settings.tab.position"></span><span class="tab" data-i18n="settings.tab.input"></span><span class="tab" data-i18n="settings.tab.vrchat"></span><span class="tab" data-i18n="settings.tab.general"></span></div>
+            <div class="form-grid">
+              <label class="field"><span data-i18n="settings.display.size"></span><input type="range" class="range" value="50"><span class="muted" data-i18n="settings.display.size_value" data-vars='{"inch":"6.7"}'></span></label>
+              <label class="field"><span data-i18n="settings.display.brightness"></span><input type="range" class="range" value="80"></label>
+              <label class="field"><span data-i18n="video.source_label"></span><select class="select"><option data-i18n="video.source.hdmi"></option></select></label>
+              <label class="field"><span data-i18n="settings.display.crop"></span><select class="select"><option data-i18n="settings.display.crop_auto"></option></select></label>
+            </div>
+            <div class="banner err"><span class="dot err"></span><span data-i18n="settings.save_failed"></span></div>
+            <div class="row end"><button class="btn btn-primary" data-i18n="common.save"></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="state">
+      <span class="state-label"><b>S03h</b><span data-i18n="mock.state.s03h"></span></span>
+      <div class="win">
+        <div class="win-titlebar"><span class="glyph"></span><span data-i18n="app.name"></span><span class="spacer"></span><span class="ctl">–</span><span class="ctl">□</span><span class="ctl">×</span></div>
+        <div class="win-body">
+          <nav class="sidebar"><a class="nav-item" href="#" data-i18n-label="nav.home"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 2 9h2v8.5h4.5v-5h3v5H16V9h2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a class="nav-item" href="#" aria-current="page" data-i18n-label="nav.settings"><svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2.85 2.84" transform="rotate(-10 10 10)"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav>
+          <div class="content">
+            <h2 data-i18n="nav.settings"></h2>
+            <div class="tabs"><span class="tab" data-i18n="settings.tab.display"></span><span class="tab" data-i18n="settings.tab.position"></span><span class="tab" data-i18n="settings.tab.input"></span><span class="tab" data-i18n="settings.tab.vrchat"></span><span class="tab" aria-selected="true" data-i18n="settings.tab.general"></span></div>
+            <div class="form-grid">
+              <label class="field"><span data-i18n="settings.general.language"></span><select class="select"><option data-i18n="settings.general.language_auto"></option></select></label>
+              <label class="field"><span data-i18n="settings.general.theme"></span><select class="select"><option data-i18n="settings.general.theme_system"></option></select></label>
+            </div>
+            <span class="switch" role="switch" aria-checked="true"><i></i><span data-i18n="settings.general.start_with_steamvr"></span></span>
+            <span class="switch" role="switch" aria-checked="false"><i></i><span data-i18n="settings.general.start_minimized"></span></span>
+            <a class="link" href="#" data-i18n="settings.general.unlock_help"></a>
+            <a class="link" href="#" data-i18n="settings.general.licenses"></a>
+          </div>
+        </div>
+        <div class="scrim">
+          <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-head"><h3 data-i18n="settings.general.licenses"></h3><span class="modal-close" data-i18n-label="common.close">×</span></div>
+            <div class="modal-body">
+              <p class="muted" data-i18n="settings.general.licenses_desc"></p>
+              <ul class="lic-list">
+                  <li><div class="lic-name">scrcpy-server</div><div class="lic-meta mono">Apache-2.0</div><div class="lic-meta">Copyright (C) 2018 Genymobile</div><div class="lic-meta">Copyright (C) 2018-2026 Romain Vimont</div><div class="lic-meta mono">https://github.com/Genymobile/scrcpy</div></li>
+                  <li><div class="lic-name">OpenVR SDK 2.15.6</div><div class="lic-meta mono">BSD-3-Clause</div><div class="lic-meta">Copyright (c) 2015, Valve Corporation</div><div class="lic-meta mono">https://github.com/ValveSoftware/openvr</div></li>
+                  <li><div class="lic-name">IBM Plex Sans 1.1.0</div><div class="lic-meta mono">OFL-1.1</div><div class="lic-meta">Copyright © 2017 IBM Corp. with Reserved Font Name &quot;Plex&quot;</div><div class="lic-meta mono">https://github.com/IBM/plex</div></li>
+                  <li><div class="lic-name">IBM Plex Sans JP 3.0.0</div><div class="lic-meta mono">OFL-1.1</div><div class="lic-meta">Copyright © 2017 IBM Corp. with Reserved Font Name &quot;Plex&quot;</div><div class="lic-meta mono">https://github.com/IBM/plex</div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -501,6 +627,18 @@ body {
 <script>
 const dict = {
   "ja": {
+    "mock.state.s03h": "ライセンスのダイアログ",
+    "mock.state.s03g": "保存に失敗",
+    "mock.state.s03f": "VRChatタブ・入力の誤り",
+    "mock.state.s03e": "入力タブ",
+    "mock.state.s03d": "位置タブ",
+    "settings.vrchat.port_invalid": "1〜65535の整数を入力してください",
+    "settings.vrchat.param_invalid": "パラメータ名を入力してください",
+    "settings.save_failed": "保存できませんでした。もう一度お試しください。",
+    "settings.general.licenses_desc": "このアプリに含まれるソフトウェアのライセンスと著作権表示です。",
+    "settings.general.licenses": "ライセンス",
+    "settings.display.crop_manual": "手動",
+    "common.close": "閉じる",
     "settings.general.unlock_help": "ロック解除の案内をもう一度見る",
     "video.source.hdmi": "HDMIキャプチャ",
     "video.source_label": "映像の取り込み方法",
@@ -513,8 +651,8 @@ const dict = {
     "mock.theme_dark": "ダーク",
     "mock.theme_light": "ライト",
     "mock.screen.s03": "設定",
-    "mock.screen.s03_desc": "表示・位置・入力・VRChat・一般の5つのタブ。",
-    "mock.state.s03a": "表示タブ",
+    "mock.screen.s03_desc": "表示・位置・入力・VRChat・一般の5つのタブ。保存ボタンは一般以外の4つのタブに出し、4つのタブの変更をまとめて保存する。一般のタブは変えた時点で保存する。",
+    "mock.state.s03a": "表示タブ（切り抜きが手動で保存されているとき）",
     "mock.state.s03b": "VRChatタブ",
     "mock.state.s03c": "一般タブと基本部品の状態",
     "mock.components_title": "基本部品の状態",
@@ -526,7 +664,6 @@ const dict = {
     "nav.home": "ホーム",
     "nav.settings": "設定",
     "common.save": "保存",
-    "wizard.vrchat.guide_link": "アバターへの組み込み方",
     "settings.tab.display": "表示",
     "settings.tab.position": "位置",
     "settings.tab.input": "入力",
@@ -544,7 +681,6 @@ const dict = {
     "settings.vrchat.param_visible": "表示のパラメータ名",
     "settings.vrchat.param_hand": "持ち手のパラメータ名",
     "settings.vrchat.bits_note": "アバターの同期パラメータを2ビット使います（表示、持ち手）。",
-    "settings.vrchat.open_package": "アバター用パッケージのフォルダを開く",
     "settings.general.language": "言語",
     "settings.general.language_auto": "システムに合わせる",
     "settings.general.theme": "テーマ",
@@ -553,6 +689,18 @@ const dict = {
     "settings.general.start_minimized": "起動時にウィンドウを最小化する"
   },
   "en": {
+    "mock.state.s03h": "Licenses dialog",
+    "mock.state.s03g": "Save failed",
+    "mock.state.s03f": "VRChat tab, input errors",
+    "mock.state.s03e": "Input tab",
+    "mock.state.s03d": "Position tab",
+    "settings.vrchat.port_invalid": "Enter a whole number from 1 to 65535",
+    "settings.vrchat.param_invalid": "Enter a parameter name",
+    "settings.save_failed": "Couldn't save the settings. Try again.",
+    "settings.general.licenses_desc": "Licenses and copyright notices for the software included in this app.",
+    "settings.general.licenses": "Licenses",
+    "settings.display.crop_manual": "Manual",
+    "common.close": "Close",
     "settings.general.unlock_help": "View the unlock guide again",
     "video.source.hdmi": "HDMI capture",
     "video.source_label": "Video source",
@@ -566,7 +714,7 @@ const dict = {
     "mock.theme_light": "Light",
     "mock.screen.s03": "Settings",
     "mock.screen.s03_desc": "Five tabs: Display, Position, Input, VRChat, General.",
-    "mock.state.s03a": "Display tab",
+    "mock.state.s03a": "Display tab (crop saved as manual)",
     "mock.state.s03b": "VRChat tab",
     "mock.state.s03c": "General tab and component states",
     "mock.components_title": "Component states",
@@ -578,7 +726,6 @@ const dict = {
     "nav.home": "Home",
     "nav.settings": "Settings",
     "common.save": "Save",
-    "wizard.vrchat.guide_link": "How to add it to your avatar",
     "settings.tab.display": "Display",
     "settings.tab.position": "Position",
     "settings.tab.input": "Input",
@@ -596,7 +743,6 @@ const dict = {
     "settings.vrchat.param_visible": "Visibility parameter",
     "settings.vrchat.param_hand": "Hand parameter",
     "settings.vrchat.bits_note": "Uses 2 bits of synced avatar parameters (visibility, hand).",
-    "settings.vrchat.open_package": "Open the avatar package folder",
     "settings.general.language": "Language",
     "settings.general.language_auto": "Match system",
     "settings.general.theme": "Theme",
@@ -605,6 +751,18 @@ const dict = {
     "settings.general.start_minimized": "Start minimized"
   },
   "zh-Hans": {
+    "mock.state.s03h": "许可证对话框",
+    "mock.state.s03g": "保存失败",
+    "mock.state.s03f": "VRChat标签页、输入错误",
+    "mock.state.s03e": "输入标签页",
+    "mock.state.s03d": "位置标签页",
+    "settings.vrchat.port_invalid": "请输入1到65535之间的整数",
+    "settings.vrchat.param_invalid": "请输入参数名",
+    "settings.save_failed": "无法保存设置，请重试。",
+    "settings.general.licenses_desc": "本应用所含软件的许可证和版权声明。",
+    "settings.general.licenses": "许可证",
+    "settings.display.crop_manual": "手动",
+    "common.close": "关闭",
     "settings.general.unlock_help": "再次查看解锁指南",
     "video.source.hdmi": "HDMI采集",
     "video.source_label": "视频来源",
@@ -618,7 +776,7 @@ const dict = {
     "mock.theme_light": "浅色",
     "mock.screen.s03": "设置",
     "mock.screen.s03_desc": "显示、位置、输入、VRChat、通用五个标签页。",
-    "mock.state.s03a": "显示标签页",
+    "mock.state.s03a": "显示标签页（裁剪已保存为手动时）",
     "mock.state.s03b": "VRChat标签页",
     "mock.state.s03c": "通用标签页与基础组件状态",
     "mock.components_title": "基础组件状态",
@@ -630,7 +788,6 @@ const dict = {
     "nav.home": "主页",
     "nav.settings": "设置",
     "common.save": "保存",
-    "wizard.vrchat.guide_link": "如何添加到虚拟形象",
     "settings.tab.display": "显示",
     "settings.tab.position": "位置",
     "settings.tab.input": "输入",
@@ -648,7 +805,6 @@ const dict = {
     "settings.vrchat.param_visible": "显示参数名",
     "settings.vrchat.param_hand": "持握手参数名",
     "settings.vrchat.bits_note": "使用虚拟形象同步参数中的2位（显示、持握手）。",
-    "settings.vrchat.open_package": "打开虚拟形象资源包文件夹",
     "settings.general.language": "语言",
     "settings.general.language_auto": "跟随系统",
     "settings.general.theme": "主题",

@@ -256,6 +256,20 @@ body {
 .card .select, .card .input { background: var(--cds-field-02); }
 .select.is-focus, .input.is-focus, .select:focus, .input:focus { outline: var(--pih-focus-width) solid var(--cds-focus); outline-offset: calc(var(--pih-focus-width) * -1); }
 .select.is-disabled, .input.is-disabled { color: var(--cds-text-disabled); border-bottom-color: transparent; }
+.input.is-invalid { outline: var(--pih-focus-width) solid var(--cds-support-error); outline-offset: calc(var(--pih-focus-width) * -1); }
+.invalid-text { color: var(--cds-support-error); font-size: var(--cds-helper-text-01-font-size); line-height: var(--cds-helper-text-01-line-height); }
+.win { position: relative; }
+.scrim { position: absolute; inset: 0; background: var(--cds-overlay); display: flex; align-items: center; justify-content: center; }
+.modal { width: calc(var(--pih-desktop-window-width) * 0.5); max-height: calc(var(--pih-desktop-window-height) * 0.8); background: var(--cds-layer-01); display: flex; flex-direction: column; }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; padding: var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-03); }
+.modal-head h3 { margin: 0; font-size: var(--cds-heading-03-font-size); line-height: var(--cds-heading-03-line-height); font-weight: var(--pih-font-weight-regular); }
+.modal-close { width: var(--pih-header-height); height: var(--pih-header-height); display: flex; align-items: center; justify-content: center; margin: calc(var(--cds-spacing-05) * -1) calc(var(--cds-spacing-05) * -1) 0 0; color: var(--cds-text-primary); font-size: var(--cds-heading-03-font-size); cursor: pointer; }
+.modal-body { padding: 0 var(--cds-spacing-05) var(--cds-spacing-07); overflow: auto; display: flex; flex-direction: column; gap: var(--cds-spacing-05); }
+.modal-body p { margin: 0; }
+.lic-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.lic-list li { padding: var(--cds-spacing-04) 0; border-bottom: var(--pih-border-width) solid var(--cds-border-subtle-01); display: flex; flex-direction: column; gap: var(--cds-spacing-01); }
+.lic-name { font-weight: var(--pih-font-weight-semibold); }
+.lic-meta { color: var(--cds-text-secondary); font-size: var(--cds-label-01-font-size); line-height: var(--cds-label-01-line-height); overflow-wrap: anywhere; }
 .input::placeholder { color: var(--cds-text-placeholder); }
 .mono { font-family: var(--pih-font-family-mono); }
 .switch { display: inline-flex; align-items: center; gap: var(--cds-spacing-03); cursor: pointer; font-size: var(--cds-body-01-font-size); }
